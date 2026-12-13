@@ -1,0 +1,38 @@
+# OS files
+.DS_Store
+._*
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+
+# Editors and IDEs
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+*.sublime-workspace
+
+# Claude Code local settings
+.claude/settings.local.json
+
+# Local tooling and scratch output
+node_modules/
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.cache/
+*.log
+*.tmp
+*.bak
+*.orig
+
+# Office / Photoshop lock and temp files
+~$*
+*.psd
+
+# Secrets
+.env
+.env.*
