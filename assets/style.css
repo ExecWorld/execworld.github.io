@@ -3,7 +3,7 @@
 @font-face { font-family: Montserrat; src: url(fonts/montserrat-latin-600.woff2) format('woff2'); font-weight: 600; font-display: swap; }
 
 :root {
-  color-scheme: light;
+  color-scheme: only light;  /* one theme: the page is not darkened by the system or the browser */
 
   --bg: #ffffff; --surface: #ffffff; --well: #f6f6f6; --hover: #ededed; --line: #dcdcdc; --line-strong: #bababa;
   --text: #121212; --text-2: #545454; --text-3: #707070;
@@ -17,19 +17,6 @@
   --sans: 'Inter Variable', 'Helvetica Neue', Helvetica, Arial, 'Lucida Grande', sans-serif;
   --body-weight: 450;
   --serif: Georgia, Gelasio, serif;
-}
-@media (prefers-color-scheme: dark) {
-  :root {
-    color-scheme: dark;
-    --bg: #121212; --surface: #1a1a1a; --well: #1a1a1a; --hover: #333333; --line: #333333; --line-strong: #545454;
-    --text: #f6f6f6; --text-2: #bababa; --text-3: #999999;
-    --accent: #6cc3b4; --accent-deep: #c4efe6; --accent-fill: rgba(108, 195, 180, .18); --accent-wash: rgba(108, 195, 180, .09);
-    --btn-a: #6cc3b4; --btn-b: #a6e3d7; --btn-fg: #0b2622; --btn-glow: rgba(108, 195, 180, .45);
-    --code-bg: #1a1c1c;
-    --c-ours: #2fb59b; --c-base: #555c5b; --c-seq1: #23403a; --c-seq2: #2b6a5d; --c-seq3: #2a9480; --c-seq4: #2fb59b;
-    --stage: #24262a; --stage-deep: #111214;
-    --title-deep: #4fae9e; --title-mid: #6cc3b4; --title-light: #c4efe6; --title-rule: rgba(108, 195, 180, .55);
-  }
 }
 
 * { box-sizing: border-box; }
@@ -386,12 +373,6 @@ section > .lede { margin-top: 8px; font: var(--body-weight) 1.0625rem/1.4 var(--
   --block: var(--edge) solid var(--ink); --cast: var(--drop) var(--drop) 0 var(--shade); --lift: 6px 6px 0 var(--shade);
   --cast-brand: var(--drop) var(--drop) 0 var(--brand); --lift-brand: 6px 6px 0 var(--brand); --card-shadow: var(--cast);
   --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
-@media (prefers-color-scheme: dark) {
-  :root { --bg: #111111; --surface: #1b1b1b; --well: #272727; --hover: #343434; --band: #171717; --code-bg: #1b1b1b;
-    --ink: #f2f0ea; --paper: #1b1b1b; --flat: #272727; --shade: #7b786f;
-    --brand: #3a9a93; --brand-soft: #1c3836; --on-brand: #0e0e0e;
-    --title-deep: #0f4d48; --title-mid: #287878; --title-light: #57b9a9; }
-}
 html, body { overflow-x: clip; }
 html { scroll-padding-top: 76px; }
 ::selection { background: var(--hi); color: var(--on-fill); }
@@ -833,16 +814,10 @@ section > .lede, .demo > .lede, .block-lede { color: var(--text-2); }
    small square; a state is a word with a glyph, filled only when it needs attention.
    Beside the viewer: the input video with the list of what the key frame holds, and under them one card that
    shows a single record. Nothing in it scrolls; a record longer than the card is read a page at a time.
-   A record is set in the colours of the Liquid Ray editor theme (wiidede, MIT): Liquid Ray Light, and Liquid Ray
-   in the dark. */
+   A record is set in the colours of the Liquid Ray editor theme (wiidede, MIT): Liquid Ray Light. */
 :root { --fv: #2a78d6; --fp: #eb6834; --ft: #1baf7a; --warn-fg: #8a5200; --warn-bg: #fdf0d2; --fail-fg: #a3231c; --fail-bg: #fbe6e4;
   --lr-bg: #ffffff; --lr-tab: #f5f5f5; --lr-edge: var(--line); --lr-fg: #606060; --lr-key: #38d900; --lr-str: #ff9e03; --lr-num: #ff9c7d; --lr-bool: #ffbba4;
   --lr-const: #29cc00; --lr-punct: #6bb373; --lr-note: #bdb4aa; --lr-accent: #834df7; --lr-ok: #44d62c; --lr-warn: #ff7326; --lr-err: #ff7477; }
-@media (prefers-color-scheme: dark) {
-  :root { --fv: #5b9ee8; --fp: #f08d5f; --ft: #3fc797; --warn-fg: #f1c56d; --warn-bg: rgba(241, 197, 109, .14); --fail-fg: #f3978f; --fail-bg: rgba(243, 151, 143, .14);
-    --lr-bg: #252526; --lr-tab: #202021; --lr-edge: transparent; --lr-fg: #aca79f; --lr-key: #bdf4aa; --lr-str: #f1f0b0; --lr-num: #ffad93; --lr-bool: #ffbba4;
-    --lr-const: #adf29c; --lr-punct: #c4d5c6; --lr-note: #9d9994; --lr-accent: #997adb; --lr-ok: #44d62c; --lr-warn: #ff8c4d; --lr-err: #ff7276; }
-}
 /* Wide enough that the task line and the scene fill the window under the top bar. */
 .deck { --wide: min(100vw - 56px, max(820px, min(1760px, 203vh - 330px))); }
 .scene { grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); row-gap: 14px; align-content: start; }
