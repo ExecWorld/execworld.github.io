@@ -1400,98 +1400,30 @@
 
 (function () {
   'use strict';
-  // Decoration: a few plain shapes in the margins beside the page column, below the abstract. Where they go is
-  // read off the page: a window as high as the viewport is moved down the page, and the share of it that real or
-  // rendered pictures fill (images, videos, the 3D scenes) is measured. Shapes go where that share is smallest,
-  // at least a viewport apart, on alternating sides, and never on content. Which shape comes where is drawn from a fixed seed; change SEED for another draw.
-  var SEED = 20261214, MOST = 7, DENSE = 0.12;
-  var PICTURES = 'img, video, canvas, .stage';
-  var SHAPES = ['square', 'tri', 'hatch', 'dots', 'plus', 'arcs', 'zig', 'axis', 'half', 'ring', 'bars'];
-  var page = document.querySelector('.page'), above = document.getElementById('abstract');
-  if (!page || !above || !document.getElementById('deco-globe')) return;
-  var state = SEED;
-  var random = function () {  // mulberry32
-    state = (state + 0x6D2B79F5) | 0;
-    var t = Math.imul(state ^ (state >>> 15), 1 | state);
-    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
-    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
-  };
-  var pick = function (list) { return list[Math.floor(random() * list.length)]; };
-  var bag = SHAPES.slice();
-  for (var i = bag.length - 1; i > 0; i--) { var k = Math.floor(random() * (i + 1)); var held = bag[i]; bag[i] = bag[k]; bag[k] = held; }
-  var NS = 'http://www.w3.org/2000/svg';
-  // The shapes are made once; a pass over the page only moves them. The globe with its satellite comes first.
-  var pool = ['globe'].concat(bag).slice(0, MOST).map(function (shape) {
-    var art = document.createElementNS(NS, 'svg'), size = shape === 'globe' ? 84 : pick([44, 52, 60]);
+  function place(selector, name, side, top, size, turn) {
+    var anchor = document.querySelector(selector);
+    var shape = document.getElementById('deco-' + name);
+    if (!anchor || !shape) return;
+    var art = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
     art.setAttribute('viewBox', '0 0 64 64');
     art.setAttribute('aria-hidden', 'true');
     art.setAttribute('focusable', 'false');
-    art.setAttribute('class', 'deco');
+    art.setAttribute('class', 'deco is-' + side);
+    art.style.top = top + '%';
     art.style.setProperty('--size', size + 'px');
-    art.style.setProperty('--gap', pick([20, 28, 36]) + 'px');
-    art.style.setProperty('--turn', shape === 'globe' ? '0deg' : pick([-12, -6, 0, 0, 6, 12]) + 'deg');
-    art.style.visibility = 'hidden';
-    // The drawing is copied in, not referenced, so that the satellite's animation runs in every browser.
-    Array.prototype.forEach.call(document.getElementById('deco-' + shape).childNodes, function (node) { art.appendChild(node.cloneNode(true)); });
-    page.appendChild(art);
-    return { art: art, size: size };
-  });
-  var ROW = 16, COLS = 24;
-  var arrange = function () {
-    var frame = page.getBoundingClientRect(), view = window.innerHeight;
-    var style = getComputedStyle(page), left = frame.left + parseFloat(style.paddingLeft), right = frame.right - parseFloat(style.paddingRight);
-    var rows = Math.ceil(frame.height / ROW), cell = (right - left) / COLS;
-    // 1. Where the pictures are: a grid over the column, a cell is taken when a picture covers it.
-    var taken = new Uint8Array(rows * COLS), wide = [];
-    Array.prototype.forEach.call(page.querySelectorAll(PICTURES), function (node) {
-      var box = node.getBoundingClientRect();
-      if (box.width < 24 || box.height < 24) return;
-      var r0 = Math.max(0, Math.floor((box.top - frame.top) / ROW)), r1 = Math.min(rows, Math.ceil((box.bottom - frame.top) / ROW));
-      var c0 = Math.max(0, Math.floor((box.left - left) / cell)), c1 = Math.min(COLS, Math.ceil((box.right - left) / cell));
-      for (var r = r0; r < r1; r++) for (var c = c0; c < c1; c++) taken[r * COLS + c] = 1;
-    });
-    var sum = new Float64Array(rows + 1);
-    for (var r = 0; r < rows; r++) { var n = 0; for (var c = 0; c < COLS; c++) n += taken[r * COLS + c]; sum[r + 1] = sum[r] + n; }
-    var density = function (y) {  // share of the viewport-high window around y that pictures fill
-      var r0 = Math.max(0, Math.round((y - view / 2) / ROW)), r1 = Math.min(rows, Math.round((y + view / 2) / ROW));
-      return r1 > r0 ? (sum[r1] - sum[r0]) / ((r1 - r0) * COLS) : 1;
-    };
-    // Anything that reaches out of the column is in a shape's way.
-    Array.prototype.forEach.call(page.querySelectorAll('section *'), function (node) {
-      if (node.namespaceURI === NS || !node.offsetWidth) return;
-      var box = node.getBoundingClientRect();
-      if (box.left < left - 2 || box.right > right + 2) wide.push(box);
-    });
-    // 2. Where a shape may stand: anywhere below the abstract, tried every 60 px.
-    var spots = [];
-    for (var y = above.getBoundingClientRect().bottom - frame.top + 72; y < frame.height - 200; y += 60) spots.push({ y: y, density: density(y + 30) });
-    // 3. The emptiest places first, a viewport apart.
-    var chosen = [];
-    spots.sort(function (a, b) { return a.density - b.density || a.y - b.y; }).forEach(function (spot) {
-      if (chosen.length >= pool.length || spot.density > DENSE) return;
-      if (chosen.some(function (other) { return Math.abs(other.y - spot.y) < view * 1.05; })) return;
-      chosen.push(spot);
-    });
-    chosen.sort(function (a, b) { return a.y - b.y; });
-    var side = 'r';
-    pool.forEach(function (item, index) {
-      var art = item.art, spot = chosen[index];
-      if (!spot) { art.style.visibility = 'hidden'; return; }
-      art.style.top = Math.round(spot.y) + 'px';
-      var free = function () {
-        var a = art.getBoundingClientRect();
-        return a.width > 0 && !wide.some(function (b) { return a.left < b.right + 16 && b.left < a.right + 16 && a.top < b.bottom + 16 && b.top < a.bottom + 16; });
-      };
-      side = side === 'l' ? 'r' : 'l';  // sides take turns down the page
-      art.setAttribute('class', 'deco is-' + side);
-      if (!free()) art.setAttribute('class', 'deco is-' + (side === 'l' ? 'r' : 'l'));
-      art.style.visibility = free() ? '' : 'hidden';
-    });
-  };
-  var timer = 0;
-  var later = function () { clearTimeout(timer); timer = setTimeout(arrange, 150); };
-  window.addEventListener('resize', later);
-  window.addEventListener('load', later);
-  if (window.ResizeObserver) new ResizeObserver(later).observe(page);
-  later();
+    art.style.setProperty('--turn', turn + 'deg');
+    Array.prototype.forEach.call(shape.childNodes, function (node) { art.appendChild(node.cloneNode(true)); });
+    anchor.classList.add('deco-anchor');
+    anchor.insertBefore(art, anchor.firstChild);
+  }
+  place('#method > h2', 'globe', 'l', 50, 64, 0);
+  place('#scenes > .sub-title', 'square', 'l', 50, 40, 12);
+  place('#results > h2', 'dots', 'r', 50, 48, 0);
+  place('#results > .result-block', 'half', 'l', 75, 48, -12);
+  place('.result-block > .paper-fig', 'axis', 'r', 25, 48, 0);
+  place('#executions > .sub-title', 'tri', 'l', 50, 40, -6);
+  place('#executions .gallery', 'burst', 'r', 40, 48, 0);
+  place('#executions .gallery', 'plus', 'l', 40, 40, 12);
+  place('#executions + .result-block', 'hatch', 'r', 50, 40, 0);
+  place('#citation > h2', 'ring', 'l', 50, 48, 0);
 })();

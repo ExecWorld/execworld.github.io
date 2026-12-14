@@ -21,7 +21,7 @@
 <meta property="og:image:alt" content="ExecWorld teaser figure from the paper">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://execworld.github.io/assets/images/teaser.jpg">
-<link rel="stylesheet" href="assets/style.css?v=96d9f27201f5">
+<link rel="stylesheet" href="assets/style.css?v=d2fd3146078d">
 </head>
 <body>
 <header class="topbar" id="topbar">
@@ -53,16 +53,16 @@
       <span class="title-line">from Embodied Videos via <span class="nowrap">Task-Execution</span> Feedback</span>
     </h1>
     <p class="authors">
-      <span>Zikai Wang<sup class="author-mark">1</sup></span>,
-      <span>Zhilu Zhang<sup class="author-mark">2,✉</sup></span>,
-      <span>Zhixiong Ma<sup class="author-mark">1</sup></span>,
-      <span>Hongzhi Zhang<sup class="author-mark">1</sup></span>,
-      <span>Hui Li<sup class="author-mark">1</sup></span>,
-      <span>Wangmeng Zuo<sup class="author-mark">1</sup></span>
+      <span>Zikai Wang</span>,
+      <span>Zhilu Zhang<sup class="author-mark">✉</sup></span>,
+      <span>Zhixiong Ma</span>,
+      <span>Hongzhi Zhang</span>,
+      <span>Hui Li</span>,
+      <span>Wangmeng Zuo</span>
     </p>
     <p class="affiliations">
-      <span><sup class="author-mark">1</sup>Harbin Institute of Technology</span>
-      <span><sup class="author-mark">2</sup>Singapore Management University</span>
+      <span>Harbin Institute of Technology</span>
+      <!--<span><sup class="author-mark">2</sup>Singapore Management University</span>-->
     </p>
     <p class="author-email">
       Zikai Wang: <a href="mailto:cs-zikaiwang@outlook.com">cs-zikaiwang@outlook.com</a>
@@ -79,7 +79,7 @@
 
   <section id="tldr" class="tldr" aria-labelledby="tldr-label">
     <span class="tldr-label" id="tldr-label">TL;DR</span>
-    <p><span class="key">An agent can only correct the errors that feedback exposes.</span> Hence, in real-to-sim world building from embodied manipulation videos, <span class="key">execution feedback determines sim-readiness and world quality</span>. <span class="brand">ExecWorld</span> analyzes which feedback matters and formalizes it at three levels, visual consistency, physical validity and task constraints, which are derived from execution and drive the agent's refinement cycle toward a world that is faithful to the video, physically valid and task-ready for robots.</p>
+    <p>In agentic real-to-sim, <span class="key">effective refinement depends on how well feedback reveals flaws in prior modeling decisions.</span> Yet existing agents rely largely on visual checks and coarse execution signals, overlooking <span class="key">modeling flaws that surface only during task execution.</span> <span class="brand">ExecWorld</span> analyzes which feedback matters and formalizes it at three levels, visual consistency, physical validity and task constraints, which are derived from execution and drive the agent's refinement cycle toward a world that is faithful to the video, physically valid and task-ready for robots.</p>
   </section>
 
   <section id="abstract" class="folds">
@@ -94,7 +94,7 @@
   <section id="method" class="prose">
     <p class="eyebrow"><b>01</b>How it works</p>
     <h2>Method Overview</h2>
-    <p>Given an embodied manipulation video, <span class="brand">ExecWorld</span> builds a simulation-ready world (3D scene, robot configuration and manipulation tasks) together with executable policies, then improves both through an execute-feedback-refine cycle.</p>
+    <p class="method-intro">Given an embodied manipulation video, <span class="brand">ExecWorld</span> builds a simulation-ready world (3D scene, robot configuration and manipulation tasks) together with executable policies, then improves both through an execute-feedback-refine cycle.</p>
     <figure class="method-figure">
       <img src="assets/images/pipeline.jpg" alt="ExecWorld pipeline: initial world construction, execution-derived feedback, and iterative refinement" width="2400" height="1356" loading="lazy">
       <figcaption>Overview of <span class="brand">ExecWorld</span>. Given an input video demonstrating embodied manipulation, <span class="brand">ExecWorld</span> first constructs an initial world draft comprising object assets with physical attributes, a robot configuration, manipulation tasks, and their corresponding policies. The world is then iteratively revised through an execution-refinement loop: at each iteration, the simulator executes the current policies in the current world, and the resulting raw simulation trajectories are analyzed to derive quantitative feedback on visual consistency, physical validity, and task constraints. This evidence guides targeted revisions to the scene assets, robot configuration, or policies.</figcaption>
@@ -184,13 +184,8 @@
 
     <div id="scenes" class="demo">
     <h3 class="sub-title">Interactive 3D scenes</h3>
-    <p class="lede">The reconstructed foreground with the recorded execution, shown without the background image. The view starts at the input camera.</p>
-    <p class="legend"><span>Squares on the timeline mark key frames of the execution. While the clip plays, the panel beside the scene steps through the feedback returned at each key frame, one record at a time, and through the agent's own record of a revision it made on that point earlier in the run; choosing a record pauses the clip there. The pictures of a visual check are files written by the run's tool calls. Times are simulation seconds: the 3D clip is retimed to a steady robot speed.</span>
-      <span class="kind"><i style="background: var(--fv)"></i>Visual consistency</span>
-      <span class="kind"><i style="background: var(--fp)"></i>Physical validity</span>
-      <span class="kind"><i style="background: var(--ft)"></i>Task constraints</span>
-    </p>
-    
+    <p class="lede"><span class="full-lede">The replay starts from the original camera view, with the background removed.</span><span class="short-lede">Original camera view · No background</span></p>
+
     <div class="deck" style="--count: 6">
       <div class="deck-tabs many" role="tablist" aria-label="3D scenes">
         <button class="deck-step" type="button" data-step="-1" aria-label="Previous scene">&#8249;</button>
@@ -345,6 +340,11 @@
         </div>
       </div>
     </div>
+    <p class="legend"><span>Squares on the timeline mark key frames of the execution. While the clip plays, the panel beside the scene steps through the feedback returned at each key frame, one record at a time, and through the agent's own record of a revision it made on that point earlier in the run; choosing a record pauses the clip there. The pictures of a visual check are files written by the run's tool calls. Times are simulation seconds: the 3D clip is retimed to a steady robot speed.</span>
+      <span class="kind"><i style="background: var(--fv)"></i>Visual consistency</span>
+      <span class="kind"><i style="background: var(--fp)"></i>Physical validity</span>
+      <span class="kind"><i style="background: var(--ft)"></i>Task constraints</span>
+    </p>
     </div>
   </section>
 
@@ -515,8 +515,9 @@
   <symbol id="deco-hatch" viewBox="0 0 64 64"><circle class="a-hatch" cx="32" cy="32" r="26"/></symbol>
   <symbol id="deco-dots" viewBox="0 0 64 64"><g class="a-ink"><rect x="4" y="4" width="4" height="4"/><rect x="17" y="4" width="4" height="4"/><rect x="30" y="4" width="4" height="4"/><rect x="43" y="4" width="4" height="4"/><rect x="56" y="4" width="4" height="4"/><rect x="4" y="17" width="4" height="4"/><rect x="17" y="17" width="4" height="4"/><rect x="30" y="17" width="4" height="4"/><rect x="43" y="17" width="4" height="4"/><rect x="56" y="17" width="4" height="4"/><rect x="4" y="30" width="4" height="4"/><rect x="17" y="30" width="4" height="4"/><rect x="30" y="30" width="4" height="4"/><rect x="43" y="30" width="4" height="4"/><rect x="56" y="30" width="4" height="4"/><rect x="4" y="43" width="4" height="4"/><rect x="17" y="43" width="4" height="4"/><rect x="30" y="43" width="4" height="4"/><rect x="43" y="43" width="4" height="4"/><rect x="56" y="43" width="4" height="4"/><rect x="4" y="56" width="4" height="4"/><rect x="17" y="56" width="4" height="4"/><rect x="30" y="56" width="4" height="4"/><rect x="43" y="56" width="4" height="4"/><rect x="56" y="56" width="4" height="4"/></g></symbol>
   <symbol id="deco-plus" viewBox="0 0 64 64"><path class="a-ink" d="M29 9h14v20h20v14h-20v20h-14v-20h-20v-14h20z"/><path class="a-paper" d="M23 3h14v20h20v14h-20v20h-14v-20h-20v-14h20z"/></symbol>
-  <symbol id="deco-arcs" viewBox="0 0 64 64"><path class="a-line" d="M4 60A56 56 0 0 1 60 4M20 60A40 40 0 0 1 60 20M36 60A24 24 0 0 1 60 36"/></symbol>
-  <symbol id="deco-zig" viewBox="0 0 64 64"><path class="a-line" d="M2 22l10-14 10 14 10-14 10 14 10-14 10 14M2 40l10-14 10 14 10-14 10 14 10-14 10 14M2 58l10-14 10 14 10-14 10 14 10-14 10 14"/></symbol>
+  <symbol id="deco-burst" viewBox="0 0 64 64">
+    <g class="a-shadow"><path class="a-hi a-burst" d="M29 3 35 14 47 11 44 23 55 29 44 35 47 47 35 44 29 55 23 44 11 47 14 35 3 29 14 23 11 11 23 14Z"/></g>
+  </symbol>
   <symbol id="deco-axis" viewBox="0 0 64 64"><path class="a-line" d="M4 2v58h58M14 60v-8M24 60v-4M34 60v-4M44 60v-4M54 60v-4M4 50h8M4 40h4M4 30h4M4 20h4M4 10h4"/><rect class="a-hi" x="22" y="24" width="18" height="18"/></symbol>
   <symbol id="deco-half" viewBox="0 0 64 64"><path class="a-ink" d="M8 50a28 28 0 0 1 56 0z"/><path class="a-brand" d="M2 44a28 28 0 0 1 56 0z"/></symbol>
   <symbol id="deco-ring" viewBox="0 0 64 64"><circle class="a-line" cx="32" cy="32" r="27"/><circle class="a-line" cx="32" cy="32" r="16"/><circle class="a-hot" cx="32" cy="32" r="6"/></symbol>
@@ -527,6 +528,6 @@
 <script src="assets/vendor/OrbitControls.js"></script>
 <script src="assets/vendor/RoomEnvironment.js"></script>
 <script src="assets/feedback.js?v=8"></script>
-<script src="assets/site.js?v=982015d37931"></script>
+<script src="assets/site.js?v=f5f20c435ccf"></script>
 </body>
 </html>
