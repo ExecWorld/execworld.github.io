@@ -96,7 +96,7 @@
     <h2>Method Overview</h2>
     <p class="method-intro">Given an embodied manipulation video, <span class="brand">ExecWorld</span> builds a simulation-ready world (3D scene, robot configuration and manipulation tasks) together with executable policies, then improves both through an execute-feedback-refine cycle.</p>
     <figure class="method-figure">
-      <img src="assets/images/pipeline.jpg" alt="ExecWorld pipeline: initial world construction, execution-derived feedback, and iterative refinement" width="2400" height="1356" loading="lazy">
+      <img src="assets/images/main_pipeline_refined_v2.png" alt="ExecWorld pipeline: initial world construction, execution-derived feedback, and iterative refinement" width="2400" height="1356" loading="lazy">
       <figcaption>Overview of <span class="brand">ExecWorld</span>. Given an input video demonstrating embodied manipulation, <span class="brand">ExecWorld</span> first constructs an initial world draft comprising object assets with physical attributes, a robot configuration, manipulation tasks, and their corresponding policies. The world is then iteratively revised through an execution-refinement loop: at each iteration, the simulator executes the current policies in the current world, and the resulting raw simulation trajectories are analyzed to derive quantitative feedback on visual consistency, physical validity, and task constraints. This evidence guides targeted revisions to the scene assets, robot configuration, or policies.</figcaption>
     </figure>
     <div class="flow" role="list" aria-label="The three stages of ExecWorld">
