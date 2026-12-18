@@ -6,7 +6,7 @@
 
 <p align="center">
   <a href="https://example.github.io/ExecWorld"><b>Project Page</b></a> ·
-  <a href="#">Paper</a> ·
+  <a href="https://execworld.github.io/assets/ExecWorld.pdf">Paper</a> ·
   <a href="#">arXiv</a> ·
   <a href="#">Code</a>
 </p>
