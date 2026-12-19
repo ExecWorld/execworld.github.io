@@ -621,7 +621,7 @@ section > .lede, .demo > .lede, .block-lede { color: var(--text-2); }
 .viz-pair { gap: 18px; }
 .viz { padding: 18px 22px 14px; }
 .viz-title { font-weight: 800; }
-/* A row is named by its method; the model it ran on is a tag in the colour of the model's maker. */
+/* Model labels in the plots and metric tables */
 .viz-plot { row-gap: 12px; }
 .viz-label { font: 650 0.9375rem/1.2 var(--sans); letter-spacing: -.005em; color: var(--ink); }
 .viz-label small, .rtable tbody th small { border: 1.5px solid var(--ink); background: var(--flat); color: var(--ink); font: 700 0.8125rem/1.15 var(--sans); letter-spacing: 0;
@@ -630,6 +630,10 @@ section > .lede, .demo > .lede, .block-lede { color: var(--text-2); }
 .rtable tbody th small { display: inline-block; margin-left: 5px; padding: 1px 3px; border-width: 1px; font-weight: 650; font-size: 0.6875rem; letter-spacing: -.01em; vertical-align: 1px; }
 .viz-label small[data-maker=anthropic], .rtable tbody th small[data-maker=anthropic] { background: var(--claude); color: #121212; }
 .viz-label small[data-maker=openai], .rtable tbody th small[data-maker=openai] { background: var(--gpt); color: #121212; }
+.viz-label small.astra-63, .rtable tbody th small.astra-63 { background: #192d43; color: var(--paper); font-weight: 720; letter-spacing: -.01em; }
+.astra-63 span { margin-left: .1em; padding-left: .43em; border-left: 1px solid #827967; color: #f2d594;
+  font-size: .875em; font-weight: 650; letter-spacing: .06em; text-transform: uppercase; vertical-align: .05em; }
+[data-group=v2w18] .rtable tbody th:has(small) { text-align-last: justify; }
 .viz-bar { border-radius: 0; box-shadow: inset 0 0 0 1.5px var(--ink); transition: none; }
 .viz-bar:hover, .viz-bar:focus-visible { filter: none; box-shadow: inset 0 0 0 1.5px var(--ink), 3px 3px 0 var(--shade); }
 .viz-val { border-radius: 0; background: var(--paper); }
@@ -806,6 +810,10 @@ section > .lede, .demo > .lede, .block-lede { color: var(--text-2); }
   .viewer .hint { font-size: 0.75rem; right: 12px; width: fit-content; }
 }
 
+@media (max-width: 840px) {
+  [data-group=v2w18] .viz { --lab: 8.5em !important; }
+}
+
 @media (max-width: 760px) {
   .topbar-links { display: none; }
   .topbar-in { gap: 12px; }
@@ -816,6 +824,11 @@ section > .lede, .demo > .lede, .block-lede { color: var(--text-2); }
   .stat-value { font-size: 1.875rem; }
   #method { --figure-padding: 8px; }
   .viz { padding: 14px 14px 10px; }
+}
+
+@media (max-width: 360px) {
+  [data-group=v2w18] .viz { --lab: 7rem !important; --gap: 8px; padding-inline: 8px; }
+  [data-group=v2w18] .rtable th:first-child { padding-left: 8px; }
 }
 
 /* ================= 3D scenes: execution feedback at key frames =================
