@@ -5,7 +5,7 @@
 <h3 align="center">Sim-Ready World Modeling from Embodied Videos via Task-Execution Feedback</h3>
 
 <p align="center">
-  <a href="https://example.github.io/ExecWorld"><b>Project Page</b></a> ·
+  <a href="https://execworld.github.io/"><b>Project Page</b></a> ·
   <a href="https://execworld.github.io/assets/ExecWorld.pdf">Paper</a> ·
   <a href="#">arXiv</a> ·
   <a href="https://github.com/ExecWorld/execworld">Code</a>
@@ -17,7 +17,7 @@
 
 ExecWorld turns an embodied manipulation video into a simulation-ready world (scene, robot and tasks) and refines it with feedback derived from executing the tasks in simulation, covering visual consistency, physical validity and task constraints.
 
-Visit the **[project page](https://example.github.io/ExecWorld)** for interactive 3D scenes, execution videos and results.
+Visit the **[project page](https://execworld.github.io/)** for interactive 3D scenes, execution videos and results.
 
 ## Citation
 
