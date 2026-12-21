@@ -585,7 +585,8 @@
       if (requested) return;
       requested = true;
       note.textContent = 'Loading the scene…';
-      loadScript('assets/models/' + id + '.js', function () {
+      var src = root.getAttribute('data-model-src') || 'assets/models/' + id + '.js';
+      loadScript(src, function () {
         var data = window.EXECWORLD_MODELS && window.EXECWORLD_MODELS[id];
         if (!data) return fail('The scene file is missing.');
         new THREE.GLTFLoader().parse(bytes(data), '', build, function () { fail('The scene could not be read.'); });
